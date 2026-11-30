@@ -282,7 +282,7 @@ def run_job(name, seed, outdir, quick=False):
                     exam_es=sd.expected_score().tolist(), lo=lo.tolist(), hi=hi.tolist(), pflip=pflip.tolist(),
                     **{m: P[m].tolist() for m in ['Complete', 'Zero', 'Marginal', 'MICE', 'MICE-MI', 'EXAM']},
                     zero_s=bl.score_zero(card, C).tolist())
-        # multiple imputation with 1 to 50 imputations versus exact marginalization (FasterRisk, MCAR 0.4)
+        # multiple imputation with 1 to 50 imputations versus marginalization by convolution (FasterRisk, MCAR 0.4)
         if lname == 'FasterRisk':
             k = 'MCAR@0.4'; Xm = Xms[k]; C = card.cells(Xm)
             big = draws[k] + [x for _ in range(4) for x in imp.draws(Xm)]  # 50 draws

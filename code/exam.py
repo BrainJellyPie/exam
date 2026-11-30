@@ -1,10 +1,10 @@
-"""EXAM: EXact Additive Marginalization for point-based risk cards with missing items.
+"""EXAM: EXhaustive Additive Marginalization for point-based risk cards with missing items.
 
 Given a card with variables j = 1..V, each mapping its raw value to a cell c with points p_j(c),
 and a risk link R(s) = sigmoid(a + b s):
   1. a conditional cell model q_j(c | x_obs) for every card variable (trained once on masked copies
      of the development data, so it accepts any observed subset);
-  2. the exact distribution of the total score, P(S = s | x_obs) = delta(s_obs) * conv_{j in M} q_j,
+  2. the distribution of the total score, computed without sampling, P(S = s | x_obs) = delta(s_obs) * conv_{j in M} q_j,
      where M is the set of missing card variables;
   3. the expected risk E[R(S) | x_obs] = sum_s P(S = s | x_obs) R(s), the hard interval
      [R(s_obs + sum_M min p_j), R(s_obs + sum_M max p_j)], central credible intervals, and the
@@ -153,7 +153,7 @@ def batch_convolve(A, B):
 
 
 class ScoreDist:
-    """Exact score distribution for every row: support s_obs + lo + arange(len(p))."""
+    """Score distribution for every row: support s_obs + lo + arange(len(p))."""
 
     def __init__(self, card, C, Q):
         self.card = card
